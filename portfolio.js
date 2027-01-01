@@ -255,6 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', updateCurrentSection);
   window.addEventListener('hashchange', updateCurrentSection);
   document.querySelector('.toolkit').addEventListener('click', updateTechnology);
+  setupRideDemo();
   document.addEventListener('animationend', event => {
     if (event.animationName === 'anchor-arrival') event.target.classList.remove('section-arrival');
     if (event.animationName === 'scroll-reveal') event.target.classList.remove('reveal-in');
@@ -316,3 +317,41 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+function setupRideDemo() {
+  const toggle = document.querySelector('#ride-demo-toggle');
+  const demo = document.querySelector('#trisikol-preview');
+  const destination = demo.querySelector('select');
+  const status = demo.querySelector('#ride-demo-status');
+  const description = demo.querySelector('#ride-demo-description');
+  const next = demo.querySelector('#ride-demo-next');
+  const rideSteps = [
+    ['Ready to request', 'Choose a sample destination to book a ride.', 'Request ride'],
+    ['Request sent', 'The next available driver in the terminal queue receives the offer.', 'Accept as driver'],
+    ['Driver accepted', 'The driver is assigned and the passenger can see the updated trip status.', 'Start ride'],
+    ['Ride in progress', 'The driver can record cash received when the ride ends.', 'Confirm cash and finish'],
+    ['Trip complete', '', 'Try another trip'],
+  ];
+  let step = 0;
+
+  function showStep() {
+    const [title, message, action] = rideSteps[step];
+    status.textContent = title;
+    description.textContent = step === rideSteps.length - 1
+      ? `The passenger’s receipt is ready for the trip to ${destination.value}.`
+      : message;
+    next.textContent = action;
+    destination.disabled = step !== 0;
+  }
+
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    demo.hidden = !demo.hidden;
+    toggle.setAttribute('aria-expanded', String(!demo.hidden));
+  });
+  next.addEventListener('click', () => {
+    step = (step + 1) % rideSteps.length;
+    showStep();
+  });
+  showStep();
+}

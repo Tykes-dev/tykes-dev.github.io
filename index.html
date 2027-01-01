@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tyrone Joseph, full stack developer. Explore his web and mobile development work on GitHub.">
   <title>Tyrone Joseph · Full Stack Developer</title>
-  <script src="portfolio.js?v=2"></script>
-  <link rel="stylesheet" href="styles.css?v=motion-7">
+  <script src="portfolio.js?v=3"></script>
+  <link rel="stylesheet" href="styles.css?v=projects-1">
 </head>
 <body>
   <svg class="icon-definitions" aria-hidden="true" focusable="false">
@@ -243,12 +243,28 @@
     <section class="work" id="work" aria-labelledby="work-title" tabindex="-1">
       <h2 class="section-title" id="work-title">Projects</h2>
       <div class="work-list">
-        <article class="work-item work-placeholder">
-          <h3 class="work-title">Project coming soon</h3>
-          <ul class="work-links" aria-label="Planned project links">
-            <li>GitHub repository</li>
-            <li>Live preview</li>
-          </ul>
+        <article class="work-item" aria-labelledby="trisikol-title">
+          <h3 class="work-title" id="trisikol-title">TrisiKol</h3>
+          <p class="work-description">A mobile-first web app for tricycle booking and terminal management in the Philippines. Passengers get fare quotes and book rides, drivers manage terminal queues, and administrators oversee trips and cash reports.</p>
+          <p class="work-stack">React · Spring Boot · PostgreSQL</p>
+          <div class="work-links">
+            <a class="project-action" href="https://github.com/Tykes-dev/Trisikol">GitHub repository <span aria-hidden="true">↗</span></a>
+            <button class="project-action" id="ride-demo-toggle" type="button" aria-expanded="false" aria-controls="trisikol-preview" hidden>Try ride demo</button>
+          </div>
+          <div class="ride-demo" id="trisikol-preview" hidden>
+            <h4>TrisiKol ride demo</h4>
+            <p>Follow a simulated cash trip from booking to receipt using sample data.</p>
+            <div class="ride-demo-controls">
+              <label for="ride-demo-destination">Destination from Demo Terminal</label>
+              <select id="ride-demo-destination">
+                <option>Public Market</option>
+                <option>Town Plaza</option>
+                <option>Community Center</option>
+              </select>
+            </div>
+            <p class="ride-status" role="status" aria-atomic="true"><strong id="ride-demo-status"></strong><span id="ride-demo-description"></span></p>
+            <button class="project-action" id="ride-demo-next" type="button">Request ride</button>
+          </div>
         </article>
       </div>
     </section>
