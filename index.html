@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tyrone Joseph, full stack developer. Explore his web and mobile development work on GitHub.">
   <title>Tyrone Joseph · Full Stack Developer</title>
-  <script src="portfolio.js?v=3"></script>
-  <link rel="stylesheet" href="styles.css?v=projects-1">
+  <script src="portfolio.js?v=5"></script>
+  <link rel="stylesheet" href="styles.css?v=projects-3">
 </head>
 <body>
   <svg class="icon-definitions" aria-hidden="true" focusable="false">
@@ -249,22 +249,32 @@
           <p class="work-stack">React · Spring Boot · PostgreSQL</p>
           <div class="work-links">
             <a class="project-action" href="https://github.com/Tykes-dev/Trisikol">GitHub repository <span aria-hidden="true">↗</span></a>
-            <button class="project-action" id="ride-demo-toggle" type="button" aria-expanded="false" aria-controls="trisikol-preview" hidden>Try ride demo</button>
+            <button class="project-action" id="trisikol-walkthrough-toggle" type="button" aria-expanded="false" aria-controls="trisikol-walkthrough" hidden>Explore TrisiKol</button>
           </div>
-          <div class="ride-demo" id="trisikol-preview" hidden>
-            <h4>TrisiKol ride demo</h4>
-            <p>Follow a simulated cash trip from booking to receipt using sample data.</p>
-            <div class="ride-demo-controls">
-              <label for="ride-demo-destination">Destination from Demo Terminal</label>
-              <select id="ride-demo-destination">
-                <option>Public Market</option>
-                <option>Town Plaza</option>
-                <option>Community Center</option>
-              </select>
+          <section class="project-walkthrough" id="trisikol-walkthrough" aria-labelledby="trisikol-walkthrough-title" hidden>
+            <h4 id="trisikol-walkthrough-title">Explore by role</h4>
+            <div class="walkthrough-choices" role="group" aria-label="TrisiKol roles">
+              <button type="button" data-trisikol-role="passenger" aria-pressed="true">Passenger</button>
+              <button type="button" data-trisikol-role="driver" aria-pressed="false">Driver</button>
+              <button type="button" data-trisikol-role="admin" aria-pressed="false">Admin</button>
             </div>
-            <p class="ride-status" role="status" aria-atomic="true"><strong id="ride-demo-status"></strong><span id="ride-demo-description"></span></p>
-            <button class="project-action" id="ride-demo-next" type="button">Request ride</button>
-          </div>
+            <div class="walkthrough-layout">
+              <div class="walkthrough-copy">
+                <p id="trisikol-role-description"></p>
+                <div class="walkthrough-choices" role="group" aria-label="Screens for the selected role">
+                  <button type="button" data-trisikol-screen="0" aria-controls="trisikol-screen" aria-pressed="true">Nearby terminals</button>
+                  <button type="button" data-trisikol-screen="1" aria-controls="trisikol-screen" aria-pressed="false">Review fare</button>
+                </div>
+              </div>
+              <figure id="trisikol-screen" class="walkthrough-screen">
+                <a class="walkthrough-image" href="trisikol-passenger-terminal.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open this app screenshot full size in a new tab">
+                  <img src="trisikol-passenger-terminal.jpg" alt="Passenger booking screen showing nearby terminals and a map." width="390" height="844" loading="lazy" decoding="async">
+                </a>
+                <figcaption id="trisikol-screen-caption" aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <p class="walkthrough-note">Screenshots from TrisiKol with test data. Select an image to open it full size.</p>
+          </section>
         </article>
       </div>
     </section>

@@ -255,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', updateCurrentSection);
   window.addEventListener('hashchange', updateCurrentSection);
   document.querySelector('.toolkit').addEventListener('click', updateTechnology);
-  setupRideDemo();
+  setupTrisikolWalkthrough();
   document.addEventListener('animationend', event => {
     if (event.animationName === 'anchor-arrival') event.target.classList.remove('section-arrival');
     if (event.animationName === 'scroll-reveal') event.target.classList.remove('reveal-in');
@@ -318,40 +318,70 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-function setupRideDemo() {
-  const toggle = document.querySelector('#ride-demo-toggle');
-  const demo = document.querySelector('#trisikol-preview');
-  const destination = demo.querySelector('select');
-  const status = demo.querySelector('#ride-demo-status');
-  const description = demo.querySelector('#ride-demo-description');
-  const next = demo.querySelector('#ride-demo-next');
-  const rideSteps = [
-    ['Ready to request', 'Choose a sample destination to book a ride.', 'Request ride'],
-    ['Request sent', 'The next available driver in the terminal queue receives the offer.', 'Accept as driver'],
-    ['Driver accepted', 'The driver is assigned and the passenger can see the updated trip status.', 'Start ride'],
-    ['Ride in progress', 'The driver can record cash received when the ride ends.', 'Confirm cash and finish'],
-    ['Trip complete', '', 'Try another trip'],
-  ];
-  let step = 0;
+function setupTrisikolWalkthrough() {
+  const toggle = document.querySelector('#trisikol-walkthrough-toggle');
+  const walkthrough = document.querySelector('#trisikol-walkthrough');
+  const roleButtons = walkthrough.querySelectorAll('[data-trisikol-role]');
+  const screenButtons = walkthrough.querySelectorAll('[data-trisikol-screen]');
+  const roleDescription = walkthrough.querySelector('#trisikol-role-description');
+  const imageLink = walkthrough.querySelector('.walkthrough-image');
+  const image = imageLink.querySelector('img');
+  const caption = walkthrough.querySelector('#trisikol-screen-caption');
+  const roles = {
+    passenger: {
+      description: 'Choose a terminal for a tricycle ride, then review the route and cash fare before booking.',
+      screens: [
+        ['Nearby terminals', 'trisikol-passenger-terminal.jpg', 'Passenger map and a list of nearby tricycle terminals.', 'The passenger can compare nearby terminals and choose where to book.'],
+        ['Review fare', 'trisikol-passenger-review.jpg', 'Passenger trip review with pickup, destination, terminal, and an itemized cash fare.', 'Before confirming, the passenger can review the trip distance, discount, and total cash fare.'],
+      ],
+    },
+    driver: {
+      description: 'Join the queue at your assigned terminal and review the cash record after a completed trip.',
+      screens: [
+        ['Terminal queue', 'trisikol-driver-queue.jpg', 'Driver terminal dashboard with the Join terminal queue button and a terminal map.', 'A driver joins the queue when available to receive ride offers.'],
+        ['Trip receipt', 'trisikol-driver-receipt.jpg', 'Completed trip receipt showing cash collected, the trip route, and the fare breakdown.', 'The receipt records cash collected, trip details, and the driver’s fare breakdown.'],
+      ],
+    },
+    admin: {
+      description: 'Manage the driver roster and review cash activity across tricycle terminals.',
+      screens: [
+        ['Driver roster', 'trisikol-admin-roster.jpg', 'Admin roster with driver eligibility, vehicle details, and terminal assignment.', 'The roster lets admins review who is enabled and where each driver is assigned.'],
+        ['Cash reports', 'trisikol-admin-reports.jpg', 'Admin cash reports with date filters, a terminal filter, and report results.', 'Filter completed cash trips by date and terminal to review totals and export reports.'],
+      ],
+    },
+  };
+  let role = roles.passenger;
 
-  function showStep() {
-    const [title, message, action] = rideSteps[step];
-    status.textContent = title;
-    description.textContent = step === rideSteps.length - 1
-      ? `The passenger’s receipt is ready for the trip to ${destination.value}.`
-      : message;
-    next.textContent = action;
-    destination.disabled = step !== 0;
+  function selectScreen(index) {
+    const [title, source, alt, details] = role.screens[index];
+    for (const button of screenButtons) {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.trisikolScreen) === index));
+    }
+    image.alt = alt;
+    image.src = source;
+    imageLink.href = source;
+    imageLink.setAttribute('aria-label', `Open ${title} screenshot full size in a new tab`);
+    caption.textContent = details;
   }
 
-  toggle.hidden = false;
+  for (const button of roleButtons) {
+    button.addEventListener('click', () => {
+      role = roles[button.dataset.trisikolRole];
+      roleDescription.textContent = role.description;
+      for (const choice of roleButtons) choice.setAttribute('aria-pressed', String(choice === button));
+      screenButtons.forEach((screen, index) => { screen.textContent = role.screens[index][0]; });
+      selectScreen(0);
+    });
+  }
+  for (const button of screenButtons) {
+    button.addEventListener('click', () => selectScreen(Number(button.dataset.trisikolScreen)));
+  }
+
+  roleDescription.textContent = role.description;
+  selectScreen(0);
   toggle.addEventListener('click', () => {
-    demo.hidden = !demo.hidden;
-    toggle.setAttribute('aria-expanded', String(!demo.hidden));
+    walkthrough.hidden = !walkthrough.hidden;
+    toggle.setAttribute('aria-expanded', String(!walkthrough.hidden));
   });
-  next.addEventListener('click', () => {
-    step = (step + 1) % rideSteps.length;
-    showStep();
-  });
-  showStep();
+  toggle.hidden = false;
 }
