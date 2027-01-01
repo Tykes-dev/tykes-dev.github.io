@@ -7,8 +7,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tyrone Joseph, full stack developer. Explore his web and mobile development work on GitHub.">
   <title>Tyrone Joseph · Full Stack Developer</title>
-  <script src="portfolio.js?v=5"></script>
-  <link rel="stylesheet" href="styles.css?v=projects-3">
+  <script src="portfolio.js?v=6"></script>
+  <script src="trisikol-preview.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=projects-4">
+  <link rel="stylesheet" href="trisikol-preview.css">
 </head>
 <body>
   <svg class="icon-definitions" aria-hidden="true" focusable="false">
@@ -258,22 +260,165 @@
               <button type="button" data-trisikol-role="driver" aria-pressed="false">Driver</button>
               <button type="button" data-trisikol-role="admin" aria-pressed="false">Admin</button>
             </div>
-            <div class="walkthrough-layout">
-              <div class="walkthrough-copy">
-                <p id="trisikol-role-description"></p>
-                <div class="walkthrough-choices" role="group" aria-label="Screens for the selected role">
-                  <button type="button" data-trisikol-screen="0" aria-controls="trisikol-screen" aria-pressed="true">Nearby terminals</button>
-                  <button type="button" data-trisikol-screen="1" aria-controls="trisikol-screen" aria-pressed="false">Review fare</button>
-                </div>
+            <p class="walkthrough-note">Interactive preview with sample data. A booking made as Passenger appears in Driver and Admin.</p>
+            <div class="trisikol-app" aria-label="TrisiKol interactive preview">
+              <div class="trisi-header">
+                <img src="trisikol-app-icon.svg" alt="" width="40" height="40">
+                <div><strong>TrisiKol</strong><span data-trisi-role-name>Passenger</span></div>
+                <button class="trisi-quiet" type="button" data-trisi-action="reset">Reset preview</button>
               </div>
-              <figure id="trisikol-screen" class="walkthrough-screen">
-                <a class="walkthrough-image" href="trisikol-passenger-terminal.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open this app screenshot full size in a new tab">
-                  <img src="trisikol-passenger-terminal.jpg" alt="Passenger booking screen showing nearby terminals and a map." width="390" height="844" loading="lazy" decoding="async">
-                </a>
-                <figcaption id="trisikol-screen-caption" aria-live="polite"></figcaption>
-              </figure>
+
+              <div class="trisi-content">
+                <section class="trisi-page" data-trisi-page="book" aria-labelledby="trisi-book-title">
+                  <div class="trisi-map" aria-hidden="true" data-route="market"><span class="trisi-map-route"></span><span>Demo Terminal</span></div>
+                  <div class="trisi-card trisi-booking">
+                    <h5 id="trisi-book-title" tabindex="-1">Where to, Commuter?</h5>
+                    <p class="trisi-muted">Demo TODA Terminal</p>
+                    <div data-trisi-booking-controls>
+                      <label for="trisi-destination">Destination</label>
+                      <select id="trisi-destination"><option value="market">Public Market</option><option value="plaza">Town Plaza</option></select>
+                      <button class="trisi-primary" type="button" data-trisi-open="review">Review trip &amp; fare</button>
+                    </div>
+                    <button type="button" class="trisi-primary" data-trisi-open="current" data-trisi-active-trip hidden>View current trip</button>
+                  </div>
+                </section>
+
+                <section class="trisi-page" data-trisi-page="review" aria-labelledby="trisi-review-title" hidden>
+                  <button class="trisi-quiet" type="button" data-trisi-open="book">← Back to booking</button>
+                  <h5 id="trisi-review-title" tabindex="-1">Review your trip</h5>
+                  <div class="trisi-card">
+                    <dl class="trisi-breakdown">
+                      <div><dt>Pickup</dt><dd>Demo Terminal</dd></div>
+                      <div><dt>Destination</dt><dd data-trisi-value="destination"></dd></div>
+                      <div><dt>Example base fare</dt><dd data-trisi-value="base"></dd></div>
+                      <div><dt>App fee</dt><dd>₱2.00</dd></div>
+                      <div class="trisi-total"><dt>Cash fare</dt><dd data-trisi-value="fare"></dd></div>
+                    </dl>
+                    <button class="trisi-primary" type="button" data-trisi-action="book">Confirm cash booking</button>
+                  </div>
+                </section>
+
+                <section class="trisi-page" data-trisi-page="current" aria-labelledby="trisi-current-title" hidden>
+                  <h5 id="trisi-current-title" tabindex="-1">Your current trip</h5>
+                  <div class="trisi-card">
+                    <p class="trisi-pill" data-trisi-value="tripStatus"></p>
+                    <p data-trisi-value="route"></p>
+                    <p class="trisi-muted" data-trisi-value="passengerMessage"></p>
+                    <button class="trisi-primary" type="button" data-trisi-open="receipt" data-trisi-last-receipt hidden>View receipt</button>
+                    <button class="trisi-quiet" type="button" data-trisi-open="book">Back to booking</button>
+                  </div>
+                </section>
+
+                <section class="trisi-page" data-trisi-page="history" aria-labelledby="trisi-history-title" hidden>
+                  <h5 id="trisi-history-title" tabindex="-1">Ride history</h5>
+                  <div class="trisi-card">
+                    <p class="trisi-pill">Completed</p>
+                    <h6 data-trisi-value="lastRoute"></h6>
+                    <p class="trisi-muted">Cash fare <strong data-trisi-value="lastFare"></strong></p>
+                    <button class="trisi-primary" type="button" data-trisi-open="receipt">View receipt</button>
+                  </div>
+                </section>
+
+                <section class="trisi-page" data-trisi-page="terminal" aria-labelledby="trisi-terminal-title" hidden>
+                  <p class="trisi-muted">Demo TODA Terminal</p>
+                  <h5 id="trisi-terminal-title" tabindex="-1">Your terminal</h5>
+                  <div class="trisi-card">
+                    <p class="trisi-pill" data-trisi-value="queueStatus"></p>
+                    <h6 data-trisi-value="driverTitle"></h6>
+                    <p class="trisi-muted" data-trisi-value="driverMessage"></p>
+                    <button class="trisi-primary" type="button" data-trisi-action="driver" data-trisi-value="driverAction"></button>
+                  </div>
+                </section>
+
+                <section class="trisi-page" data-trisi-page="driver-history" aria-labelledby="trisi-driver-history-title" hidden>
+                  <h5 id="trisi-driver-history-title" tabindex="-1">Your trips</h5>
+                  <div class="trisi-card">
+                    <p class="trisi-pill">Completed</p>
+                    <h6 data-trisi-value="lastRoute"></h6>
+                    <p class="trisi-muted">Cash collected <strong data-trisi-value="lastFare"></strong></p>
+                    <button class="trisi-primary" type="button" data-trisi-open="receipt">View receipt</button>
+                  </div>
+                </section>
+
+                <section class="trisi-page" data-trisi-page="earnings" aria-labelledby="trisi-earnings-title" hidden>
+                  <h5 id="trisi-earnings-title" tabindex="-1">Cash earnings</h5>
+                  <div class="trisi-card">
+                    <dl class="trisi-breakdown">
+                      <div><dt>Cash collected</dt><dd data-trisi-value="cash"></dd></div>
+                      <div><dt>Driver net</dt><dd data-trisi-value="net"></dd></div>
+                      <div><dt>Platform fees due</dt><dd data-trisi-value="fees"></dd></div>
+                    </dl>
+                  </div>
+                </section>
+
+                <section class="trisi-page" data-trisi-page="receipt" aria-labelledby="trisi-receipt-title" hidden>
+                  <button class="trisi-quiet" type="button" data-trisi-action="back">← Back to trips</button>
+                  <h5 id="trisi-receipt-title" tabindex="-1">Trip receipt</h5>
+                  <div class="trisi-card">
+                    <p class="trisi-pill">Cash trip</p>
+                    <dl class="trisi-breakdown">
+                      <div><dt>Route</dt><dd data-trisi-value="lastRoute"></dd></div>
+                      <div><dt>Base fare</dt><dd data-trisi-value="lastBase"></dd></div>
+                      <div><dt>App fee</dt><dd>₱2.00</dd></div>
+                      <div class="trisi-total"><dt>Cash collected</dt><dd data-trisi-value="lastFare"></dd></div>
+                    </dl>
+                  </div>
+                </section>
+
+                <section class="trisi-page" data-trisi-page="roster" aria-labelledby="trisi-roster-title" hidden>
+                  <h5 id="trisi-roster-title" tabindex="-1">Driver roster</h5>
+                  <p class="trisi-muted">Manage drivers and their terminal assignments.</p>
+                  <div class="trisi-card">
+                    <p class="trisi-pill">Enabled</p>
+                    <h6>Demo Driver</h6>
+                    <p>Demo TODA Terminal · Unit 01</p>
+                    <button class="trisi-primary" type="button" data-trisi-open="queue">View terminal queue</button>
+                  </div>
+                </section>
+
+                <section class="trisi-page" data-trisi-page="queue" aria-labelledby="trisi-queue-title" hidden>
+                  <h5 id="trisi-queue-title" tabindex="-1">Terminal queue</h5>
+                  <div class="trisi-card">
+                    <h6>Demo TODA Terminal</h6>
+                    <p data-trisi-value="adminQueue"></p>
+                    <button class="trisi-primary" type="button" data-trisi-open="logs">View trip logs</button>
+                  </div>
+                </section>
+
+                <section class="trisi-page" data-trisi-page="logs" aria-labelledby="trisi-logs-title" hidden>
+                  <h5 id="trisi-logs-title" tabindex="-1">Trip logs</h5>
+                  <div class="trisi-card">
+                    <p class="trisi-pill" data-trisi-value="tripStatus"></p>
+                    <h6 data-trisi-value="route"></h6>
+                    <p class="trisi-muted" data-trisi-value="adminLog"></p>
+                  </div>
+                </section>
+
+                <section class="trisi-page" data-trisi-page="reports" aria-labelledby="trisi-reports-title" hidden>
+                  <h5 id="trisi-reports-title" tabindex="-1">Analytics &amp; reports</h5>
+                  <div class="trisi-card">
+                    <label for="trisi-report-terminal">Report terminal</label>
+                    <select id="trisi-report-terminal"><option value="demo">All terminals</option><option value="empty">Second Terminal</option></select>
+                    <button class="trisi-primary" type="button" data-trisi-action="report">Generate report</button>
+                    <dl class="trisi-breakdown" data-trisi-report hidden>
+                      <div><dt>Completed cash trips</dt><dd data-trisi-value="reportTrips"></dd></div>
+                      <div><dt>Cash collected</dt><dd data-trisi-value="reportCash"></dd></div>
+                      <div><dt>Driver net</dt><dd data-trisi-value="reportNet"></dd></div>
+                    </dl>
+                  </div>
+                </section>
+              </div>
+
+              <nav class="trisi-tabs" data-trisi-nav="passenger" aria-label="Passenger navigation">
+                <button type="button" data-trisi-open="book">Book</button><button type="button" data-trisi-open="current">Trip status</button><button type="button" data-trisi-open="history">History</button>
+              </nav>
+              <nav class="trisi-tabs" data-trisi-nav="driver" aria-label="Driver navigation" hidden>
+                <button type="button" data-trisi-open="terminal">Terminal</button><button type="button" data-trisi-open="driver-history">Trips</button><button type="button" data-trisi-open="earnings">Earnings</button>
+              </nav>
+              <nav class="trisi-tabs" data-trisi-nav="admin" aria-label="Admin navigation" hidden>
+                <button type="button" data-trisi-open="roster">Roster</button><button type="button" data-trisi-open="queue">Queue</button><button type="button" data-trisi-open="logs">Logs</button><button type="button" data-trisi-open="reports">Reports</button>
+              </nav>
             </div>
-            <p class="walkthrough-note">Screenshots from TrisiKol with test data. Select an image to open it full size.</p>
           </section>
         </article>
       </div>

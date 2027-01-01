@@ -5,7 +5,7 @@ Open `index.html` in a browser to preview the site locally. It has no build step
 ## Publish with GitHub Pages
 
 1. Create a public repository named `tykes-dev.github.io` under the `Tykes-dev` account.
-2. Add `index.html`, `styles.css`, `portfolio.js`, the six `trisikol-*.jpg` walkthrough images, and this README to the repository root on `main`.
+2. Add `index.html`, `styles.css`, `portfolio.js`, `trisikol-preview.js`, `trisikol-preview.css`, `trisikol-app-icon.svg`, and this README to the repository root on `main`.
 3. In **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/ (root)**, and save.
 4. After the deployment succeeds, use **Visit site**. The address will be `https://tykes-dev.github.io/`.
 

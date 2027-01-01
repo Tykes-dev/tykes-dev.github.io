@@ -555,33 +555,7 @@ h1 span {
   color: var(--gold);
 }
 
-.walkthrough-layout { display: grid; gap: 1rem; margin-top: .9rem; }
-
-.walkthrough-copy p { margin: 0 0 .65rem; color: var(--muted); line-height: 1.55; }
-
-.walkthrough-screen { margin: 0; }
-
-.walkthrough-image {
-  display: grid;
-  justify-items: center;
-  border: 1px solid var(--border);
-  border-radius: .65rem;
-  background: var(--background);
-  padding: .55rem;
-}
-
-.walkthrough-image img { display: block; width: min(100%, 21rem); height: auto; border-radius: .35rem; }
-
-.walkthrough-screen figcaption,
-.walkthrough-note { color: var(--muted); font-size: .875rem; line-height: 1.55; }
-
-.walkthrough-screen figcaption { margin-top: .55rem; }
-
-.walkthrough-note { margin: .75rem 0 0; }
-
-@media (min-width: 45rem) {
-  .walkthrough-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: start; }
-}
+.walkthrough-note { margin: .75rem 0; color: var(--muted); font-size: .875rem; line-height: 1.55; }
 
 .contact {
   display: grid;
@@ -704,7 +678,7 @@ h1 span {
 }
 
 .theme-fade,
-.theme-fade :is(.skip-link, .site-header, .theme-toggle, .role, .hero-photo, .intro, .toolkit, .toolkit dl > div, .tech-button, .technology-detail, .work, .work-item, .work-description, .work-stack, .project-action, .project-walkthrough, .walkthrough-choices button, .walkthrough-image, .contact, .contact-link) {
+.theme-fade :is(.skip-link, .site-header, .theme-toggle, .role, .hero-photo, .intro, .toolkit, .toolkit dl > div, .tech-button, .technology-detail, .work, .work-item, .work-description, .work-stack, .project-action, .project-walkthrough, .walkthrough-choices button, .contact, .contact-link) {
   transition-property: background-color, border-color, color;
   transition-duration: 1100ms;
   transition-timing-function: ease-in-out;
